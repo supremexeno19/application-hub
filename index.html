@@ -21,7 +21,7 @@
                 <i class="fa-solid fa-shield-halved text-yellow-400 text-3xl"></i>
                 <div>
                     <h1 class="text-xl font-bold tracking-wide">UNIFORMED SERVICES PH</h1>
-                    <p class="text-xs text-blue-200">Recruitment Tracker, Reviewer & PFT Hub</p>
+                    <p class="text-xs text-blue-200">Recruitment Information, Applicant Guide & Reviewer Hub</p>
                 </div>
             </div>
             <!-- Navigation -->
@@ -31,19 +31,28 @@
                 <button onclick="switchTab('pft')" id="btn-pft" class="nav-btn px-3 py-2 rounded-t hover:bg-blue-900 transition">3. PFT & Medical</button>
                 <button onclick="switchTab('forum')" id="btn-forum" class="nav-btn px-3 py-2 rounded-t hover:bg-blue-900 transition">4. Live Community Forum</button>
                 <button onclick="switchTab('roadmap')" id="btn-roadmap" class="nav-btn px-3 py-2 rounded-t hover:bg-blue-900 transition">5. Roadmap</button>
+                <button onclick="switchTab('applicant')" id="btn-applicant" class="nav-btn px-3 py-2 rounded-t hover:bg-blue-900 transition">6. Applicant Portal</button>
             </nav>
         </div>
     </header>
 
     <main class="max-w-7xl mx-auto px-4 py-8">
+        <div class="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+            <strong><i class="fa-solid fa-circle-info mr-1"></i> Important notice:</strong>
+            This is an independent applicant information and study website. It is not an official website
+            of the PNP, AFP, BFP, BJMP, or Philippine Coast Guard. Recruitment schedules, qualifications,
+            salary figures, and physical fitness standards may change. Always verify details through the
+            concerned agency's official channels. Do not submit passwords, government ID numbers, or
+            sensitive documents on this demo website.
+        </div>
 
         <!-- TAB 1: CENTRALIZED APPLICATION TRACKER & DIRECTORY -->
         <section id="tab-directory" class="tab-content active space-y-8">
             <!-- Live Recruitment Status -->
             <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-600">
                 <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-4">
-                    <h2 class="text-xl font-bold text-blue-950"><i class="fa-solid fa-bullhorn text-green-600 mr-2"></i>Live Recruitment Status Dashboard</h2>
-                    <span class="text-xs text-slate-500">I-edit sa GitHub code para i-update ang quota status</span>
+                    <h2 class="text-xl font-bold text-blue-950"><i class="fa-solid fa-bullhorn text-green-600 mr-2"></i>Recruitment Information Board</h2>
+                    <span class="text-xs text-slate-500">Sample information lamang — i-verify ang kasalukuyang announcement sa official agency channels</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-sm">
@@ -390,6 +399,112 @@
             </div>
         </section>
 
+
+        <!-- TAB 6: APPLICANT PORTAL (LOCAL DEMO) -->
+        <section id="tab-applicant" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-800">
+                <h2 class="text-2xl font-bold text-blue-950"><i class="fa-solid fa-user-pen mr-2 text-blue-700"></i>Applicant Portal</h2>
+                <p class="mt-2 text-sm text-slate-600">
+                    Gumawa ng local application draft at tingnan ang reference number nito.
+                    Sa bersiyong ito, sa browser/device mo lamang nase-save ang draft; hindi ito naipapadala
+                    sa PNP, AFP, BFP, BJMP, PCG, o sa website administrator.
+                </p>
+                <div class="mt-4 rounded-lg bg-blue-50 border border-blue-200 p-3 text-sm text-blue-950">
+                    <strong>Demo only:</strong> Wala pang secure applicant account, online document upload,
+                    official application submission, o live application tracking. Huwag maglagay ng
+                    sensitibong personal information.
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-lg font-bold text-blue-950 mb-4">Application Draft</h3>
+                    <form id="applicant-form" class="space-y-3">
+                        <div>
+                            <label for="app-name" class="block text-sm font-semibold mb-1">Buong pangalan</label>
+                            <input id="app-name" type="text" maxlength="100" required autocomplete="name"
+                                placeholder="Hal. Juan Dela Cruz" class="w-full rounded-lg border p-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label for="app-email" class="block text-sm font-semibold mb-1">Email address</label>
+                            <input id="app-email" type="email" maxlength="120" required autocomplete="email"
+                                placeholder="juan@example.com" class="w-full rounded-lg border p-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label for="app-mobile" class="block text-sm font-semibold mb-1">Contact number (optional)</label>
+                            <input id="app-mobile" type="tel" maxlength="20" autocomplete="tel"
+                                placeholder="09XX XXX XXXX" class="w-full rounded-lg border p-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label for="app-agency" class="block text-sm font-semibold mb-1">Piling ahensya</label>
+                            <select id="app-agency" required class="w-full rounded-lg border p-2.5 text-sm">
+                                <option value="">Pumili ng ahensya</option>
+                                <option>PNP</option>
+                                <option>AFP - Philippine Army</option>
+                                <option>AFP - Philippine Navy</option>
+                                <option>AFP - Philippine Air Force</option>
+                                <option>BFP</option>
+                                <option>BJMP</option>
+                                <option>Philippine Coast Guard (PCG)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="app-position" class="block text-sm font-semibold mb-1">Posisyon / programang ina-apply-an</label>
+                            <input id="app-position" type="text" maxlength="100" required
+                                placeholder="Hal. Patrolman / Candidate Soldier" class="w-full rounded-lg border p-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label for="app-notes" class="block text-sm font-semibold mb-1">Personal checklist notes (optional)</label>
+                            <textarea id="app-notes" rows="3" maxlength="500"
+                                placeholder="Hal. Kailangan ko pang kumuha ng birth certificate."
+                                class="w-full rounded-lg border p-2.5 text-sm"></textarea>
+                        </div>
+                        <label class="flex items-start gap-2 text-xs text-slate-600">
+                            <input id="app-consent" type="checkbox" required class="mt-0.5">
+                            <span>Nauunawaan kong local demo draft lamang ito at hindi opisyal na aplikasyon.
+                            Ang impormasyong ilalagay ko ay ise-save lamang sa browser na ito.</span>
+                        </label>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <button type="submit" class="rounded-lg bg-blue-900 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-800">
+                                <i class="fa-solid fa-floppy-disk mr-1"></i> Save Draft
+                            </button>
+                            <button type="button" onclick="clearApplicantDraft()" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                                Clear Draft
+                            </button>
+                        </div>
+                    </form>
+                    <div id="applicant-save-result" class="hidden mt-4 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-900" role="status" aria-live="polite"></div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-lg font-bold text-blue-950 mb-2"><i class="fa-solid fa-magnifying-glass mr-2"></i>Local Draft Tracker</h3>
+                        <p class="text-sm text-slate-600 mb-4">Ilagay ang reference number na ginawa ng browser na ito.</p>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="app-track-code" type="text" maxlength="30" placeholder="Hal. USPH-XXXXXXXX"
+                                class="min-w-0 flex-1 rounded-lg border p-2.5 text-sm">
+                            <button onclick="trackApplicantDraft()" class="rounded-lg bg-slate-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-700">
+                                Track Draft
+                            </button>
+                        </div>
+                        <div id="app-track-result" class="hidden mt-4 rounded-lg bg-slate-50 border p-3 text-sm" role="status" aria-live="polite"></div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-lg font-bold text-blue-950 mb-3"><i class="fa-solid fa-shield-halved mr-2"></i>Para maging production-ready</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600">
+                            <li>Secure registration and login with verified email.</li>
+                            <li>Database-backed application records and real tracking statuses.</li>
+                            <li>Admin dashboard with role-based access and audit logs.</li>
+                            <li>Private document storage, file type/size validation, and access rules.</li>
+                            <li>Privacy notice, consent, retention policy, and secure server-side validation.</li>
+                            <li>Verified recruitment announcements sourced from official agency channels.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="bg-blue-950 text-blue-200 text-center py-6 mt-12 text-xs">
@@ -635,13 +750,201 @@
             const saved = JSON.parse(localStorage.getItem('ph_uniform_checklist') || '{}');
             saved[idx] = !saved[idx];
             localStorage.setItem('ph_uniform_checklist', JSON.stringify(saved));
-            loadChecklist();
+    
+        // Applicant portal demo: stores a non-sensitive draft in this browser only.
+        const APPLICANT_DRAFT_KEY = 'usph_applicant_draft_v1';
+
+        function createApplicantReference() {
+            const bytes = new Uint8Array(4);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(bytes);
+            } else {
+                for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+            }
+            return 'USPH-' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function saveApplicantDraft(event) {
+            event.preventDefault();
+            const draft = {
+                reference: createApplicantReference(),
+                name: document.getElementById('app-name').value.trim(),
+                email: document.getElementById('app-email').value.trim(),
+                mobile: document.getElementById('app-mobile').value.trim(),
+                agency: document.getElementById('app-agency').value,
+                position: document.getElementById('app-position').value.trim(),
+                notes: document.getElementById('app-notes').value.trim(),
+                status: 'Local draft saved',
+                savedAt: new Date().toISOString()
+            };
+
+            try {
+                localStorage.setItem(APPLICANT_DRAFT_KEY, JSON.stringify(draft));
+                const result = document.getElementById('applicant-save-result');
+                result.replaceChildren();
+                const heading = document.createElement('p');
+                heading.className = 'font-bold';
+                heading.textContent = 'Na-save ang local draft!';
+                const ref = document.createElement('p');
+                ref.className = 'mt-1';
+                ref.textContent = 'Reference number: ' + draft.reference;
+                const note = document.createElement('p');
+                note.className = 'mt-1 text-xs';
+                note.textContent = 'Itago ang reference number. Hindi ito official agency tracking number.';
+                result.append(heading, ref, note);
+                result.classList.remove('hidden');
+                document.getElementById('app-track-code').value = draft.reference;
+            } catch (error) {
+                alert('Hindi ma-save ang draft. Maaaring naka-disable ang browser storage.');
+            }
+        }
+
+        function trackApplicantDraft() {
+            const entered = document.getElementById('app-track-code').value.trim().toUpperCase();
+            const result = document.getElementById('app-track-result');
+            result.replaceChildren();
+            let draft = null;
+
+            try {
+                draft = JSON.parse(localStorage.getItem(APPLICANT_DRAFT_KEY) || 'null');
+            } catch (error) {
+                draft = null;
+            }
+
+            if (!draft || !entered || entered !== draft.reference) {
+                result.textContent = 'Walang katugmang local draft sa browser na ito. Siguraduhing tama ang reference number at device/browser.';
+                result.classList.remove('hidden');
+                return;
+            }
+
+            const title = document.createElement('p');
+            title.className = 'font-bold text-blue-950';
+            title.textContent = 'Local draft found — ' + draft.reference;
+            const details = document.createElement('p');
+            details.className = 'mt-2';
+            details.textContent = draft.agency + ' | ' + draft.position;
+            const status = document.createElement('p');
+            status.className = 'mt-2 font-semibold text-amber-700';
+            status.textContent = 'Status: ' + draft.status;
+            const disclaimer = document.createElement('p');
+            disclaimer.className = 'mt-2 text-xs text-slate-500';
+            disclaimer.textContent = 'Local browser record lamang ito, hindi status mula sa recruitment office.';
+            result.append(title, details, status, disclaimer);
+            result.classList.remove('hidden');
+        }
+
+        function clearApplicantDraft() {
+            if (!confirm('Burahin ang local applicant draft na naka-save sa browser na ito?')) return;
+            localStorage.removeItem(APPLICANT_DRAFT_KEY);
+            document.getElementById('applicant-form').reset();
+            document.getElementById('applicant-save-result').classList.add('hidden');
+            document.getElementById('app-track-result').classList.add('hidden');
+            document.getElementById('app-track-code').value = '';
+        }
+
+        document.getElementById('applicant-form').addEventListener('submit', saveApplicantDraft);
+
+        loadChecklist();
         }
 
         function resetChecklist() {
             if (confirm("Sigurado ka bang gusto mong i-reset ang checklist?")) {
                 localStorage.removeItem('ph_uniform_checklist');
-                loadChecklist();
+        
+        // Applicant portal demo: stores a non-sensitive draft in this browser only.
+        const APPLICANT_DRAFT_KEY = 'usph_applicant_draft_v1';
+
+        function createApplicantReference() {
+            const bytes = new Uint8Array(4);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(bytes);
+            } else {
+                for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+            }
+            return 'USPH-' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function saveApplicantDraft(event) {
+            event.preventDefault();
+            const draft = {
+                reference: createApplicantReference(),
+                name: document.getElementById('app-name').value.trim(),
+                email: document.getElementById('app-email').value.trim(),
+                mobile: document.getElementById('app-mobile').value.trim(),
+                agency: document.getElementById('app-agency').value,
+                position: document.getElementById('app-position').value.trim(),
+                notes: document.getElementById('app-notes').value.trim(),
+                status: 'Local draft saved',
+                savedAt: new Date().toISOString()
+            };
+
+            try {
+                localStorage.setItem(APPLICANT_DRAFT_KEY, JSON.stringify(draft));
+                const result = document.getElementById('applicant-save-result');
+                result.replaceChildren();
+                const heading = document.createElement('p');
+                heading.className = 'font-bold';
+                heading.textContent = 'Na-save ang local draft!';
+                const ref = document.createElement('p');
+                ref.className = 'mt-1';
+                ref.textContent = 'Reference number: ' + draft.reference;
+                const note = document.createElement('p');
+                note.className = 'mt-1 text-xs';
+                note.textContent = 'Itago ang reference number. Hindi ito official agency tracking number.';
+                result.append(heading, ref, note);
+                result.classList.remove('hidden');
+                document.getElementById('app-track-code').value = draft.reference;
+            } catch (error) {
+                alert('Hindi ma-save ang draft. Maaaring naka-disable ang browser storage.');
+            }
+        }
+
+        function trackApplicantDraft() {
+            const entered = document.getElementById('app-track-code').value.trim().toUpperCase();
+            const result = document.getElementById('app-track-result');
+            result.replaceChildren();
+            let draft = null;
+
+            try {
+                draft = JSON.parse(localStorage.getItem(APPLICANT_DRAFT_KEY) || 'null');
+            } catch (error) {
+                draft = null;
+            }
+
+            if (!draft || !entered || entered !== draft.reference) {
+                result.textContent = 'Walang katugmang local draft sa browser na ito. Siguraduhing tama ang reference number at device/browser.';
+                result.classList.remove('hidden');
+                return;
+            }
+
+            const title = document.createElement('p');
+            title.className = 'font-bold text-blue-950';
+            title.textContent = 'Local draft found — ' + draft.reference;
+            const details = document.createElement('p');
+            details.className = 'mt-2';
+            details.textContent = draft.agency + ' | ' + draft.position;
+            const status = document.createElement('p');
+            status.className = 'mt-2 font-semibold text-amber-700';
+            status.textContent = 'Status: ' + draft.status;
+            const disclaimer = document.createElement('p');
+            disclaimer.className = 'mt-2 text-xs text-slate-500';
+            disclaimer.textContent = 'Local browser record lamang ito, hindi status mula sa recruitment office.';
+            result.append(title, details, status, disclaimer);
+            result.classList.remove('hidden');
+        }
+
+        function clearApplicantDraft() {
+            if (!confirm('Burahin ang local applicant draft na naka-save sa browser na ito?')) return;
+            localStorage.removeItem(APPLICANT_DRAFT_KEY);
+            document.getElementById('applicant-form').reset();
+            document.getElementById('applicant-save-result').classList.add('hidden');
+            document.getElementById('app-track-result').classList.add('hidden');
+            document.getElementById('app-track-code').value = '';
+        }
+
+        document.getElementById('applicant-form').addEventListener('submit', saveApplicantDraft);
+
+        loadChecklist();
             }
         }
 
@@ -793,6 +1096,100 @@ PH UNIFORMED SERVICES RECRUITMENT - SUMMARY STUDY GUIDE
             `;
             out.classList.remove('hidden');
         }
+
+
+        // Applicant portal demo: stores a non-sensitive draft in this browser only.
+        const APPLICANT_DRAFT_KEY = 'usph_applicant_draft_v1';
+
+        function createApplicantReference() {
+            const bytes = new Uint8Array(4);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(bytes);
+            } else {
+                for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+            }
+            return 'USPH-' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function saveApplicantDraft(event) {
+            event.preventDefault();
+            const draft = {
+                reference: createApplicantReference(),
+                name: document.getElementById('app-name').value.trim(),
+                email: document.getElementById('app-email').value.trim(),
+                mobile: document.getElementById('app-mobile').value.trim(),
+                agency: document.getElementById('app-agency').value,
+                position: document.getElementById('app-position').value.trim(),
+                notes: document.getElementById('app-notes').value.trim(),
+                status: 'Local draft saved',
+                savedAt: new Date().toISOString()
+            };
+
+            try {
+                localStorage.setItem(APPLICANT_DRAFT_KEY, JSON.stringify(draft));
+                const result = document.getElementById('applicant-save-result');
+                result.replaceChildren();
+                const heading = document.createElement('p');
+                heading.className = 'font-bold';
+                heading.textContent = 'Na-save ang local draft!';
+                const ref = document.createElement('p');
+                ref.className = 'mt-1';
+                ref.textContent = 'Reference number: ' + draft.reference;
+                const note = document.createElement('p');
+                note.className = 'mt-1 text-xs';
+                note.textContent = 'Itago ang reference number. Hindi ito official agency tracking number.';
+                result.append(heading, ref, note);
+                result.classList.remove('hidden');
+                document.getElementById('app-track-code').value = draft.reference;
+            } catch (error) {
+                alert('Hindi ma-save ang draft. Maaaring naka-disable ang browser storage.');
+            }
+        }
+
+        function trackApplicantDraft() {
+            const entered = document.getElementById('app-track-code').value.trim().toUpperCase();
+            const result = document.getElementById('app-track-result');
+            result.replaceChildren();
+            let draft = null;
+
+            try {
+                draft = JSON.parse(localStorage.getItem(APPLICANT_DRAFT_KEY) || 'null');
+            } catch (error) {
+                draft = null;
+            }
+
+            if (!draft || !entered || entered !== draft.reference) {
+                result.textContent = 'Walang katugmang local draft sa browser na ito. Siguraduhing tama ang reference number at device/browser.';
+                result.classList.remove('hidden');
+                return;
+            }
+
+            const title = document.createElement('p');
+            title.className = 'font-bold text-blue-950';
+            title.textContent = 'Local draft found — ' + draft.reference;
+            const details = document.createElement('p');
+            details.className = 'mt-2';
+            details.textContent = draft.agency + ' | ' + draft.position;
+            const status = document.createElement('p');
+            status.className = 'mt-2 font-semibold text-amber-700';
+            status.textContent = 'Status: ' + draft.status;
+            const disclaimer = document.createElement('p');
+            disclaimer.className = 'mt-2 text-xs text-slate-500';
+            disclaimer.textContent = 'Local browser record lamang ito, hindi status mula sa recruitment office.';
+            result.append(title, details, status, disclaimer);
+            result.classList.remove('hidden');
+        }
+
+        function clearApplicantDraft() {
+            if (!confirm('Burahin ang local applicant draft na naka-save sa browser na ito?')) return;
+            localStorage.removeItem(APPLICANT_DRAFT_KEY);
+            document.getElementById('applicant-form').reset();
+            document.getElementById('applicant-save-result').classList.add('hidden');
+            document.getElementById('app-track-result').classList.add('hidden');
+            document.getElementById('app-track-code').value = '';
+        }
+
+        document.getElementById('applicant-form').addEventListener('submit', saveApplicantDraft);
 
         loadChecklist();
     </script>

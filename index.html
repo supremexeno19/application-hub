@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH Uniformed Services Recruitment & Reviewer Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .nav-btn.active { background-color: #1e3a8a; color: #ffffff; border-bottom: 4px solid #facc15; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans">
+
+    <!-- Header -->
+    <header class="bg-blue-950 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-3 md:mb-0">
+                <i class="fa-solid fa-shield-halved text-yellow-400 text-3xl"></i>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide">UNIFORMED SERVICES PH</h1>
+                    <p class="text-xs text-blue-200">Recruitment Tracker, Reviewer & PFT Hub</p>
+                </div>
+            </div>
+            <!-- Navigation -->
+            <nav class="flex flex-wrap justify-center gap-1 text-sm font-medium">
+                <button onclick="switchTab('directory')" id="btn-directory" class="nav-btn active px-3 py-2 rounded-t transition">1. Directory & Tools</button>
+                <button onclick="switchTab('reviewer')" id="btn-reviewer" class="nav-btn px-3 py-2 rounded-t hover:bg-blue-900 transition">2. Mock Exams & Guides</button>
+                <button onclick="switchTab('pft')" id="btn-pft" class="nav-btn px-3 py-2 rounded-t hover:bg-blue-900 transition">3. PFT & Medical</button>
+                <button onclick="switchTab('forum')" id="btn-forum" class="nav-btn px-3 py-2 rounded-t hover:bg-blue-900 transition">4. Live Community Forum</button>
+                <button onclick="switchTab('roadmap')" id="btn-roadmap" class="nav-btn px-3 py-2 rounded-t hover:bg-blue-900 transition">5. Roadmap</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+
+        <!-- TAB 1: CENTRALIZED APPLICATION TRACKER & DIRECTORY -->
+        <section id="tab-directory" class="tab-content active space-y-8">
+            <!-- Live Recruitment Status -->
+            <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-600">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-4">
+                    <h2 class="text-xl font-bold text-blue-950"><i class="fa-solid fa-bullhorn text-green-600 mr-2"></i>Live Recruitment Status Dashboard</h2>
+                    <span class="text-xs text-slate-500">I-edit sa GitHub code para i-update ang quota status</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-200 text-slate-700">
+                                <th class="p-3">Ahensya</th>
+                                <th class="p-3">Posisyon / Quota</th>
+                                <th class="p-3">Status</th>
+                                <th class="p-3">Deadline / Schedule</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            <tr>
+                                <td class="p-3 font-bold">PNP (Philippine National Police)</td>
+                                <td class="p-3">Patrolman / Patrolwoman (Regular & Attrition)</td>
+                                <td class="p-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full font-semibold text-xs">OPEN</span></td>
+                                <td class="p-3">Ongoing Online Registration (NAPOLCOM / PNP ORAS)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold">AFP (Army, Navy, Air Force)</td>
+                                <td class="p-3">Candidate Soldier & Officer Candidate Course (OCC)</td>
+                                <td class="p-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full font-semibold text-xs">AFPSAT OPEN</span></td>
+                                <td class="p-3">Monthly Testing per Regional Recruitment Center</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold">BFP (Bureau of Fire Protection)</td>
+                                <td class="p-3">Fire Officer 1 (FO1)</td>
+                                <td class="p-3"><span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full font-semibold text-xs">ONGOING SCREENING</span></td>
+                                <td class="p-3">Regional Quota Folder Evaluation</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold">BJMP (Bureau of Jail Management)</td>
+                                <td class="p-3">Jail Officer 1 (JO1)</td>
+                                <td class="p-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full font-semibold text-xs">OPEN</span></td>
+                                <td class="p-3">Check Regional BJMP Portal</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold">PCG (Philippine Coast Guard)</td>
+                                <td class="p-3">Coast Guard Non-Officer's Course (CGNOC)</td>
+                                <td class="p-3"><span class="bg-red-100 text-red-800 px-2 py-1 rounded-full font-semibold text-xs">UPCOMING BATCH</span></td>
+                                <td class="p-3">Abangan ang schedule ng PCG Aptitude Battery Test</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Agency Profiles -->
+            <div>
+                <h2 class="text-xl font-bold text-blue-950 mb-4"><i class="fa-solid fa-building-shield mr-2"></i>Agency Profiles, Ranggo & Sahod (Entry-Level Base Pay)</h2>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-xl shadow border-t-4 border-blue-800 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-lg text-blue-900">PNP (Philippine National Police)</h3>
+                            <p class="text-xs text-slate-500 mb-2">Entry Rank: Patrolman / Patrolwoman (Pat)</p>
+                            <p class="text-sm mb-2"><strong>Base Pay:</strong> ₱29,668 / month + Allowances (~₱37,000+ gross)</p>
+                            <p class="text-xs text-slate-600 mb-3"><strong>Qualification:</strong> Bachelor's Degree, 21–30 yrs old, NAPOLCOM PNP Entrance / CSC Prof / RA 1080 (PRC).</p>
+                        </div>
+                        <span class="text-xs font-semibold text-blue-700 bg-blue-50 p-2 rounded">DILG Attached Agency • Law Enforcement</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow border-t-4 border-green-800 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-lg text-green-900">AFP (Army, Navy, Air Force)</h3>
+                            <p class="text-xs text-slate-500 mb-2">Entry Rank: Private / Apprentice Seaman / Airman</p>
+                            <p class="text-sm mb-2"><strong>Base Pay:</strong> ₱29,668 / month (Candidate Soldier: ₱18,587 habang training)</p>
+                            <p class="text-xs text-slate-600 mb-3"><strong>Qualification:</strong> At least 72 college units (o SHS grad + TESDA NC II), 18–26 yrs old, AFPSAT passer (45+ score).</p>
+                        </div>
+                        <span class="text-xs font-semibold text-green-700 bg-green-50 p-2 rounded">DND Attached Agency • National Defense</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow border-t-4 border-red-700 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-lg text-red-900">BFP, BJMP & PCG</h3>
+                            <p class="text-xs text-slate-500 mb-2">Entry Rank: FO1 / JO1 / Seaman Second Class (SN2)</p>
+                            <p class="text-sm mb-2"><strong>Base Pay:</strong> ₱29,668 / month + Hazard & Quarter Allowances</p>
+                            <p class="text-xs text-slate-600 mb-3"><strong>Qualification:</strong> Bachelor's Degree, 21–30 yrs old (PCG: 18–26), CSC Prof / RA 1080 / PCGABT passer.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-red-700 bg-red-50 p-2 rounded">Fire, Jail Management & Maritime Safety</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Qualification Checker & Checklist Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Qualification Checker -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h2 class="text-xl font-bold text-blue-950 mb-4"><i class="fa-solid fa-user-check text-blue-700 mr-2"></i>Qualification Checker</h2>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <label class="block font-semibold">Edad (Age):</label>
+                            <input type="number" id="q-age" placeholder="Hal. 23" class="w-full border p-2 rounded">
+                        </div>
+                        <div>
+                            <label class="block font-semibold">Kasarian (Sex):</label>
+                            <select id="q-sex" class="w-full border p-2 rounded">
+                                <option value="male">Lalaki (Male)</option>
+                                <option value="female">Babae (Female)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold">Tangkad sa cm (RA 11549 Standard: 157cm M / 152cm F):</label>
+                            <input type="number" id="q-height" placeholder="Hal. 162" class="w-full border p-2 rounded">
+                        </div>
+                        <div>
+                            <label class="block font-semibold">Edukasyon:</label>
+                            <select id="q-edu" class="w-full border p-2 rounded">
+                                <option value="college">College Graduate (Bachelor's Degree)</option>
+                                <option value="72units">72 College Units / SHS + TESDA NC II</option>
+                                <option value="hs">High School Graduate lang</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold">Eligibility:</label>
+                            <select id="q-elig" class="w-full border p-2 rounded">
+                                <option value="prof">CSC Prof / NAPOLCOM / PRC Board Passer</option>
+                                <option value="afpsat">AFPSAT / PCG Exam Passer</option>
+                                <option value="none">Wala pa (Kukuha pa lang ng exam)</option>
+                            </select>
+                        </div>
+                        <button onclick="checkQualification()" class="w-full bg-blue-900 text-white font-bold py-2 rounded hover:bg-blue-800 transition">Suriin ang Qualification</button>
+                        <div id="q-result" class="mt-3 p-3 bg-slate-100 rounded hidden font-medium"></div>
+                    </div>
+                </div>
+
+                <!-- Interactive Requirements Checklist -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex justify-between items-center mb-2">
+                        <h2 class="text-xl font-bold text-blue-950"><i class="fa-solid fa-list-check text-green-600 mr-2"></i>Requirements Checklist</h2>
+                        <span id="checklist-progress" class="text-xs font-bold bg-blue-100 text-blue-900 px-2 py-1 rounded">0% Complete</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3">I-check ang mga dokumentong hawak mo na (awtomatikong nase-save sa browser mo):</p>
+                    <div id="checklist-items" class="space-y-2 text-sm max-h-80 overflow-y-auto pr-1"></div>
+                    <button onclick="resetChecklist()" class="mt-4 text-xs text-red-600 hover:underline">I-reset ang Checklist</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: ONLINE REVIEWER & MOCK EXAMS -->
+        <section id="tab-reviewer" class="tab-content space-y-8">
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Study Guides -->
+                <div class="bg-white p-6 rounded-xl shadow-md space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-xl font-bold text-blue-950"><i class="fa-solid fa-book-open text-yellow-500 mr-2"></i>Study Guides</h2>
+                        <button onclick="downloadStudyGuide()" class="bg-yellow-400 hover:bg-yellow-500 text-blue-950 text-xs font-bold px-3 py-1.5 rounded shadow">
+                            <i class="fa-solid fa-download mr-1"></i>Download Reviewer
+                        </button>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded border">
+                        <h4 class="font-bold text-sm text-blue-900">1. General Information (25%)</h4>
+                        <p class="text-xs text-slate-600 mt-1">1987 Philippine Constitution (Bill of Rights, Executive, Legislative), RA 6713 (Code of Conduct), RA 6975 & RA 8551 (PNP Reform), RA 11549 (Height Equality), at Current Events.</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded border">
+                        <h4 class="font-bold text-sm text-blue-900">2. Verbal Reasoning (25%)</h4>
+                        <p class="text-xs text-slate-600 mt-1">Synonyms & Antonyms, Subject-Verb Agreement, Correct Usage, Reading Comprehension, at Paragraph Organization (English & Filipino).</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded border">
+                        <h4 class="font-bold text-sm text-blue-900">3. Numerical Ability (25%)</h4>
+                        <p class="text-xs text-slate-600 mt-1">PEMDAS, Fractions & Decimals, Percentage & Discount, Ratio & Proportion, Age & Work Word Problems, at Number Series.</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded border">
+                        <h4 class="font-bold text-sm text-blue-900">4. Abstract & Logical Reasoning (25%)</h4>
+                        <p class="text-xs text-slate-600 mt-1">Shape patterns, mirror/spatial rotation, syllogisms, at logical sequences (napakahalaga sa AFPSAT at Neuro-Psychiatric Exam).</p>
+                    </div>
+                </div>
+
+                <!-- Timed Mock Exam -->
+                <div class="md:col-span-2 bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-4 gap-2">
+                        <div>
+                            <h2 class="text-xl font-bold text-blue-950"><i class="fa-solid fa-stopwatch text-red-600 mr-2"></i>15-Item Timed Mock Exam</h2>
+                            <p class="text-xs text-slate-500">Coverage: NAPOLCOM PNP Entrance, AFPSAT & Civil Service Exam</p>
+                        </div>
+                        <div class="text-lg font-mono font-bold bg-red-100 text-red-700 px-3 py-1 rounded" id="exam-timer">15:00</div>
+                    </div>
+                    
+                    <div id="exam-intro">
+                        <p class="text-sm text-slate-600 mb-4">Subukan ang 15-item timed mock exam na may kasamang paliwanag (rationalization) sa bawat sagot pagkatapos mong mag-submit. Mayroon kang 15 minuto.</p>
+                        <button onclick="startExam()" class="bg-blue-900 text-white px-6 py-2.5 rounded font-bold hover:bg-blue-800 transition">Simulan ang Mock Exam</button>
+                    </div>
+
+                    <div id="exam-container" class="hidden space-y-4">
+                        <div id="quiz-questions" class="space-y-4 text-sm max-h-[550px] overflow-y-auto pr-2"></div>
+                        <button onclick="submitExam()" class="bg-green-600 text-white px-6 py-2.5 rounded font-bold hover:bg-green-700 transition">Ipasa ang Sagot (Submit & View Rationalization)</button>
+                    </div>
+
+                    <div id="exam-result" class="hidden mt-4 p-4 rounded-lg bg-blue-50 border border-blue-200"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: PHYSICAL FITNESS (PFT) & MEDICAL GUIDE -->
+        <section id="tab-pft" class="tab-content space-y-8">
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- PFT Calculator -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h2 class="text-xl font-bold text-blue-950 mb-4"><i class="fa-solid fa-person-running text-blue-700 mr-2"></i>PFT Standards & BMI Calculator</h2>
+                    <div class="grid grid-cols-2 gap-3 text-sm mb-4">
+                        <div>
+                            <label class="block font-semibold">Timbang (Weight in kg):</label>
+                            <input type="number" id="pft-weight" placeholder="Hal. 65" class="w-full border p-2 rounded">
+                        </div>
+                        <div>
+                            <label class="block font-semibold">Tangkad (Height in cm):</label>
+                            <input type="number" id="pft-height" placeholder="Hal. 168" class="w-full border p-2 rounded">
+                        </div>
+                        <div>
+                            <label class="block font-semibold">Edad:</label>
+                            <input type="number" id="pft-age" placeholder="Hal. 24" class="w-full border p-2 rounded">
+                        </div>
+                        <div>
+                            <label class="block font-semibold">Kasarian:</label>
+                            <select id="pft-sex" class="w-full border p-2 rounded">
+                                <option value="male">Lalaki</option>
+                                <option value="female">Babae</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="calculatePFT()" class="w-full bg-blue-900 text-white font-bold py-2 rounded hover:bg-blue-800 transition">Kalkulahin ang BMI & PFT Target</button>
+                    <div id="pft-output" class="mt-4 p-4 bg-slate-100 rounded text-sm hidden space-y-2"></div>
+                </div>
+
+                <!-- Workout & Medical Tips -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="font-bold text-lg text-blue-950 mb-2"><i class="fa-solid fa-dumbbell text-green-600 mr-2"></i>4-Week PFT & Agility Prep Routine</h3>
+                        <ul class="list-disc pl-5 text-sm space-y-1.5 text-slate-700">
+                            <li><strong>Monday & Thursday (Endurance):</strong> 3km–5km steady jog + 4x100m sprints para bumaba ang oras sa 3km run.</li>
+                            <li><strong>Tuesday & Friday (Upper & Core):</strong> 4 sets ng max push-ups at sit-ups (1-minute interval training) + pull-ups / flexed-arm hang.</li>
+                            <li><strong>Wednesday (Agility):</strong> Shuttle run, burpees, at squat jumps para sa AFP/PNP Agility Test.</li>
+                            <li><strong>Diet & Hydration Tip:</strong> Uminom ng 2–3 litrong tubig araw-araw at iwasan ang maaalat, matatamis, at energy drinks 1 buwan bago ang medical exam para normal ang blood pressure, urinalysis, at uric acid.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-red-600">
+                        <h3 class="font-bold text-lg text-red-900 mb-2"><i class="fa-solid fa-kit-medical mr-2"></i>Karaniwang Dahilan ng Pagbagsak sa Medical/Dental</h3>
+                        <ul class="list-disc pl-5 text-sm space-y-1.5 text-slate-700">
+                            <li><strong>Ngipin (Dental):</strong> Sirang ngipin (cavities), impacted wisdom tooth, o kulang na ngipin. Magpa-pasta o pustiso bago mag-apply.</li>
+                            <li><strong>Mata (Visual Acuity):</strong> Malabong mata (dapat 20/20 o correctable) at Color Blindness (Ishihara Test).</li>
+                            <li><strong>Tattoo & Piercing:</strong> Bawal ang nakikitang tattoo kapag naka-uniporme (o anumang extremist/offensive tattoo).</li>
+                            <li><strong>Lab & Physical Tests:</strong> Mataas na uric acid, cholesterol, UTI, Hepatitis B, flat feet, o varicocele/hernia.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: REAL-TIME FIREBASE COMMUNITY FORUM -->
+        <section id="tab-forum" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <div class="flex flex-col md:flex-row justify-between md:items-center mb-4 gap-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-blue-950"><i class="fa-solid fa-comments text-blue-700 mr-2"></i>Live Applicant Community Forum</h2>
+                        <div class="flex items-center space-x-2 mt-1">
+                            <span id="firebase-status-dot" class="w-2.5 h-2.5 rounded-full bg-yellow-500 inline-block"></span>
+                            <span id="firebase-status-text" class="text-xs text-slate-500">Connecting to database...</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 text-sm">
+                        <label class="font-semibold">Filter by Region:</label>
+                        <select id="forum-filter" onchange="renderForumPosts()" class="border p-1.5 rounded bg-slate-50">
+                            <option value="ALL">Lahat ng Rehiyon</option>
+                            <option value="Region XI (Davao Region)">Region XI (Davao Region)</option>
+                            <option value="NCR (Metro Manila)">NCR (Metro Manila)</option>
+                            <option value="Region III (Central Luzon)">Region III (Central Luzon)</option>
+                            <option value="Region IV-A (CALABARZON)">Region IV-A (CALABARZON)</option>
+                            <option value="Region VII (Central Visayas)">Region VII (Central Visayas)</option>
+                            <option value="Region X (Northern Mindanao)">Region X (Northern Mindanao)</option>
+                            <option value="Iba pang Rehiyon">Iba pang Rehiyon</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Firebase Setup Notice (Hidden automatically once configured) -->
+                <div id="firebase-setup-banner" class="bg-amber-50 border border-amber-300 text-amber-900 p-4 rounded-lg mb-5 text-xs space-y-1">
+                    <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Firebase Config Needed for Multi-User Sync:</p>
+                    <p>Naka-fallback muna sa local mode ang forum. Para makita ng lahat ng users sa buong Pilipinas ang mga post sa totoong oras, i-paste ang iyong <strong>firebaseConfig</strong> sa bandang ibaba ng <code>index.html</code>.</p>
+                </div>
+                
+                <!-- New Post Form -->
+                <div class="bg-slate-50 p-4 rounded-lg border mb-6 space-y-3 text-sm">
+                    <div class="grid md:grid-cols-3 gap-3">
+                        <input type="text" id="forum-name" placeholder="Pangalan / Codename" class="border p-2 rounded">
+                        <select id="forum-region" class="border p-2 rounded">
+                            <option value="Region XI (Davao Region)">Region XI (Davao Region)</option>
+                            <option value="NCR (Metro Manila)">NCR (Metro Manila)</option>
+                            <option value="Region III (Central Luzon)">Region III (Central Luzon)</option>
+                            <option value="Region IV-A (CALABARZON)">Region IV-A (CALABARZON)</option>
+                            <option value="Region VII (Central Visayas)">Region VII (Central Visayas)</option>
+                            <option value="Region X (Northern Mindanao)">Region X (Northern Mindanao)</option>
+                            <option value="Iba pang Rehiyon">Iba pang Rehiyon</option>
+                        </select>
+                        <select id="forum-agency" class="border p-2 rounded">
+                            <option value="PNP">PNP</option>
+                            <option value="AFP">AFP</option>
+                            <option value="BFP">BFP</option>
+                            <option value="BJMP">BJMP</option>
+                            <option value="PCG">PCG</option>
+                        </select>
+                    </div>
+                    <textarea id="forum-msg" rows="2" placeholder="Magtanong o maghanap ng kasabay mag-process ng papeles sa iyong rehiyon..." class="w-full border p-2 rounded"></textarea>
+                    <button onclick="addForumPost()" id="forum-submit-btn" class="bg-blue-900 text-white px-4 py-2 rounded font-bold hover:bg-blue-800 transition">I-post sa Live Forum</button>
+                </div>
+
+                <!-- Posts List -->
+                <div id="forum-posts" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- TAB 5: STEP-BY-STEP ROADMAP -->
+        <section id="tab-roadmap" class="tab-content">
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-xl font-bold text-blue-950 mb-6"><i class="fa-solid fa-route text-yellow-500 mr-2"></i>Step-by-Step Recruitment Roadmap</h2>
+                <div class="relative border-l-4 border-blue-900 ml-4 space-y-6">
+                    <div class="ml-6">
+                        <span class="absolute -left-3.5 bg-blue-900 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">1</span>
+                        <h3 class="font-bold text-blue-950">Online Application & Initial Screening (Folder Submission)</h3>
+                        <p class="text-sm text-slate-600">Pagpapasa ng kumpletong dokumento (PSA, TOR, Diploma, Eligibility, Clearances) at pag-verify ng edad at tangkad.</p>
+                    </div>
+                    <div class="ml-6">
+                        <span class="absolute -left-3.5 bg-blue-900 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">2</span>
+                        <h3 class="font-bold text-blue-950">Body Mass Index (BMI) & Physical Fitness Test (PFT)</h3>
+                        <p class="text-sm text-slate-600">Timbang at height check (dapat normal BMI), kasunod ang Push-ups, Sit-ups, Pull-ups, Agility Run, at 3km Run.</p>
+                    </div>
+                    <div class="ml-6">
+                        <span class="absolute -left-3.5 bg-blue-900 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">3</span>
+                        <h3 class="font-bold text-blue-950">Neuro-Psychiatric (NP) Exam & Psychiatric Interview</h3>
+                        <p class="text-sm text-slate-600">Written psychological battery test at one-on-one interview sa psychiatrist/psychologist upang masukat ang mental stability.</p>
+                    </div>
+                    <div class="ml-6">
+                        <span class="absolute -left-3.5 bg-blue-900 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">4</span>
+                        <h3 class="font-bold text-blue-950">Complete Medical, Dental & Drug Test</h3>
+                        <p class="text-sm text-slate-600">Blood chemistry, X-ray, ECG, Urinalysis, Ishihara eye test, dental checkup, at confirmatory drug test.</p>
+                    </div>
+                    <div class="ml-6">
+                        <span class="absolute -left-3.5 bg-blue-900 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">5</span>
+                        <h3 class="font-bold text-blue-950">Complete Background Investigation (CBI) & Final Board Interview</h3>
+                        <p class="text-sm text-slate-600">Pag-check ng record sa barangay/komunidad at huling panayam sa recruitment screening board.</p>
+                    </div>
+                    <div class="ml-6">
+                        <span class="absolute -left-3.5 bg-green-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">6</span>
+                        <h3 class="font-bold text-green-800">Oath-Taking & Reception Rites (Basic Training)</h3>
+                        <p class="text-sm text-slate-600">Opisyal na panunumpa sa serbisyo at pagpasok sa training center (PSBRC / BMT / FBRC / JBRC).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-blue-950 text-blue-200 text-center py-6 mt-12 text-xs">
+        <p>PH Uniformed Services Recruitment & Reviewer Hub • Para sa mga Future Lingkod-Bayan</p>
+    </footer>
+
+    <!-- FIREBASE SDK & APPLICATION LOGIC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // =========================================================================
+        // PALITAN ITO NG IYONG SARILING FIREBASE CONFIG MULA SA FIREBASE CONSOLE:
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+        // =========================================================================
+
+        const isFirebaseConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY" && firebaseConfig.projectId !== "YOUR_PROJECT_ID";
+        let db = null;
+        let allForumPosts = [];
+
+        const defaultPosts = [
+            { id: "1", name: "FuturePatrol_DVO", region: "Region XI (Davao Region)", agency: "PNP", msg: "Mga taga-Davao Oriental at Davao City, sabay-sabay tayo kumuha ng NBI at Police Clearance sa PRO 11 next week!", timeText: "Sample Post" },
+            { id: "2", name: "CadetJuan", region: "NCR (Metro Manila)", agency: "AFP", msg: "Tip sa AFPSAT: I-practice ang Abstract Reasoning at mabilisang pagbabasa dahil mahigpit sa oras.", timeText: "Sample Post" },
+            { id: "3", name: "FireApplicant_Cebu", region: "Region VII (Central Visayas)", agency: "BFP", msg: "Tapos na ba ang agility test ng Region 7 FO1 applicants? Kumusta ang 3km run route?", timeText: "Sample Post" }
+        ];
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function formatTimestamp(ts) {
+            if (!ts) return "Ngayon lang";
+            if (typeof ts === "string") return ts;
+            if (ts.toDate) {
+                const date = ts.toDate();
+                return date.toLocaleString('en-PH', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+            }
+            return "Ngayon lang";
+        }
+
+        window.renderForumPosts = function() {
+            const filter = document.getElementById('forum-filter').value;
+            const filteredPosts = filter === 'ALL' ? allForumPosts : allForumPosts.filter(p => p.region === filter);
+            const container = document.getElementById('forum-posts');
+
+            if (filteredPosts.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500 text-center py-4">Wala pang post sa rehiyong ito. Ikaw ang unang mag-post!</p>`;
+                return;
+            }
+
+            container.innerHTML = filteredPosts.map(p => `
+                <div class="p-4 bg-slate-50 rounded-lg border">
+                    <div class="flex flex-wrap justify-between items-center mb-1 gap-1">
+                        <div>
+                            <span class="font-bold text-blue-950 text-sm">${escapeHTML(p.name)}</span>
+                            <span class="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">${escapeHTML(p.region)}</span>
+                            <span class="ml-1 text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded font-semibold">${escapeHTML(p.agency)}</span>
+                        </div>
+                        <span class="text-xs text-slate-400">${escapeHTML(p.timeText || formatTimestamp(p.createdAt))}</span>
+                    </div>
+                    <p class="text-sm text-slate-700 whitespace-pre-line">${escapeHTML(p.msg)}</p>
+                </div>
+            `).join('');
+        };
+
+        async function initForum() {
+            const statusDot = document.getElementById('firebase-status-dot');
+            const statusText = document.getElementById('firebase-status-text');
+            const setupBanner = document.getElementById('firebase-setup-banner');
+
+            if (!isFirebaseConfigured) {
+                statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-500 inline-block";
+                statusText.innerText = "Local Preview Mode (Wala pang Firebase Config)";
+                allForumPosts = JSON.parse(localStorage.getItem('ph_uniform_forum') || JSON.stringify(defaultPosts));
+                window.renderForumPosts();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                setupBanner.classList.add('hidden');
+                statusDot.className = "w-2.5 h-2.5 rounded-full bg-green-500 inline-block animate-pulse";
+                statusText.innerText = "Connected to Firebase Cloud (Real-Time Multi-User)";
+
+                const q = query(collection(db, "forum_posts"), orderBy("createdAt", "desc"));
+                onSnapshot(q, (snapshot) => {
+                    allForumPosts = [];
+                    snapshot.forEach((doc) => {
+                        const data = doc.data();
+                        allForumPosts.push({
+                            id: doc.id,
+                            name: data.name || "Applicant",
+                            region: data.region || "Iba pang Rehiyon",
+                            agency: data.agency || "PNP",
+                            msg: data.msg || "",
+                            createdAt: data.createdAt
+                        });
+                    });
+                    if (allForumPosts.length === 0) {
+                        allForumPosts = defaultPosts;
+                    }
+                    window.renderForumPosts();
+                }, (error) => {
+                    console.error("Firestore error:", error);
+                    statusDot.className = "w-2.5 h-2.5 rounded-full bg-red-500 inline-block";
+                    statusText.innerText = "Firebase Error: I-check ang Firestore Rules sa console.";
+                });
+            } catch (err) {
+                console.error("Firebase init failed:", err);
+                statusDot.className = "w-2.5 h-2.5 rounded-full bg-red-500 inline-block";
+                statusText.innerText = "Connection Failed — Fallback to Local Mode";
+                allForumPosts = JSON.parse(localStorage.getItem('ph_uniform_forum') || JSON.stringify(defaultPosts));
+                window.renderForumPosts();
+            }
+        }
+
+        window.addForumPost = async function() {
+            const name = document.getElementById('forum-name').value.trim() || "Anonymous Applicant";
+            const region = document.getElementById('forum-region').value;
+            const agency = document.getElementById('forum-agency').value;
+            const msg = document.getElementById('forum-msg').value.trim();
+            const btn = document.getElementById('forum-submit-btn');
+
+            if (!msg) return alert("Isulat muna ang iyong mensahe.");
+
+            if (isFirebaseConfigured && db) {
+                try {
+                    btn.disabled = true;
+                    btn.innerText = "Nagpo-post...";
+                    await addDoc(collection(db, "forum_posts"), {
+                        name,
+                        region,
+                        agency,
+                        msg,
+                        createdAt: serverTimestamp()
+                    });
+                    document.getElementById('forum-msg').value = '';
+                } catch (e) {
+                    alert("Hindi na-save sa Firebase. Siguraduhing naka-enable ang Firestore Database at Rules.");
+                    console.error(e);
+                } finally {
+                    btn.disabled = false;
+                    btn.innerText = "I-post sa Live Forum";
+                }
+            } else {
+                allForumPosts.unshift({ name, region, agency, msg, timeText: "Ngayon lang (Local)" });
+                localStorage.setItem('ph_uniform_forum', JSON.stringify(allForumPosts));
+                document.getElementById('forum-msg').value = '';
+                window.renderForumPosts();
+            }
+        };
+
+        initForum();
+    </script>
+
+    <!-- STANDARD APP SCRIPTS (Tabs, Qualification, Checklist, Mock Exam, PFT) -->
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            document.getElementById('btn-' + tabName).classList.add('active');
+        }
+
+        function checkQualification() {
+            const age = parseInt(document.getElementById('q-age').value);
+            const sex = document.getElementById('q-sex').value;
+            const height = parseInt(document.getElementById('q-height').value);
+            const edu = document.getElementById('q-edu').value;
+            const elig = document.getElementById('q-elig').value;
+            const resBox = document.getElementById('q-result');
+
+            if (!age || !height) {
+                alert("Pakilagay ang iyong edad at tangkad.");
+                return;
+            }
+
+            const minHeight = sex === 'male' ? 157 : 152;
+            let messages = [];
+
+            if (height < minHeight) {
+                messages.push(`⚠️ Ang tangkad mo (${height}cm) ay mas mababa sa RA 11549 standard (${minHeight}cm). Kakailanganin mo ng Height Waiver (para sa Indigenous Peoples).`);
+            } else {
+                messages.push(`✅ Pasado ang tangkad mo (${height}cm) sa RA 11549 standard!`);
+            }
+
+            if (age >= 21 && age <= 30 && edu === 'college' && elig === 'prof') {
+                messages.push(`✅ PASOK KA sa PNP, BFP, BJMP, at PCG!`);
+            } else if (age >= 18 && age <= 26 && (edu === 'college' || edu === '72units') && (elig === 'afpsat' || elig === 'prof')) {
+                messages.push(`✅ PASOK KA sa AFP Candidate Soldier (at PCG kung college grad).`);
+            } else if (age >= 18 && age <= 26 && (edu === 'college' || edu === '72units') && elig === 'none') {
+                messages.push(`ℹ️ Pasok ang edad at edukasyon mo para kumuha ng AFPSAT (AFP) o PCGABT (Coast Guard).`);
+            } else {
+                messages.push(`ℹ️ Suriin ang kulang: Karamihan sa ahensya ay nangangailangan ng edad 21–30, College Degree, at CSC/NAPOLCOM/PRC eligibility (o 18–26 para sa AFP).`);
+            }
+
+            resBox.innerHTML = messages.join('<br><br>');
+            resBox.classList.remove('hidden');
+        }
+
+        const reqList = [
+            "PSA Birth Certificate (Original)",
+            "Transcript of Records (TOR) & College Diploma",
+            "Eligibility Certificate (CSC Prof / NAPOLCOM / PRC / AFPSAT)",
+            "NBI Clearance (Multi-purpose)",
+            "PNP National Police Clearance",
+            "Barangay, Mayor's, at RTC/MTC Clearances",
+            "PSA Marriage Certificate (kung kasal)",
+            "2x2 & Passport Size ID Pictures (White background with name tag)",
+            "Personal Data Sheet (CSC Form 212 Revised 2017)"
+        ];
+
+        function loadChecklist() {
+            const saved = JSON.parse(localStorage.getItem('ph_uniform_checklist') || '{}');
+            const container = document.getElementById('checklist-items');
+            container.innerHTML = '';
+            let checkedCount = 0;
+
+            reqList.forEach((item, idx) => {
+                const isChecked = !!saved[idx];
+                if (isChecked) checkedCount++;
+                container.innerHTML += `
+                    <label class="flex items-center space-x-2 p-2 bg-slate-50 rounded border cursor-pointer hover:bg-slate-100">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheck(${idx})" class="w-4 h-4 text-blue-900">
+                        <span class="${isChecked ? 'line-through text-slate-400' : ''}">${item}</span>
+                    </label>
+                `;
+            });
+            const pct = Math.round((checkedCount / reqList.length) * 100);
+            document.getElementById('checklist-progress').innerText = `${pct}% Complete`;
+        }
+
+        function toggleCheck(idx) {
+            const saved = JSON.parse(localStorage.getItem('ph_uniform_checklist') || '{}');
+            saved[idx] = !saved[idx];
+            localStorage.setItem('ph_uniform_checklist', JSON.stringify(saved));
+            loadChecklist();
+        }
+
+        function resetChecklist() {
+            if (confirm("Sigurado ka bang gusto mong i-reset ang checklist?")) {
+                localStorage.removeItem('ph_uniform_checklist');
+                loadChecklist();
+            }
+        }
+
+        function downloadStudyGuide() {
+            const text = `=========================================================
+PH UNIFORMED SERVICES RECRUITMENT - SUMMARY STUDY GUIDE
+(NAPOLCOM PNP Entrance / AFPSAT / Civil Service Exam)
+=========================================================
+
+1. GENERAL INFORMATION & LAWS
+- 1987 Philippine Constitution:
+  * Article III: Bill of Rights (Miranda Rights - Sec. 12; Right against unreasonable searches - Sec. 2).
+  * Article VII: Executive Department (President is Commander-in-Chief of the AFP).
+- RA 6975: DILG Act of 1990 (Established PNP, BFP, BJMP).
+- RA 8551: PNP Reform and Reorganization Act of 1998.
+- RA 11549: PNP, BFP, BJMP, and BuCor Height Equality Act (1.57m Male / 1.52m Female).
+- RA 6713: Code of Conduct and Ethical Standards for Public Officials and Employees.
+
+2. VERBAL REASONING TIPS
+- Singular subjects take singular verbs (e.g., "The squad of soldiers IS ready.").
+- Always read the questions first before reading long passages in Reading Comprehension.
+
+3. NUMERICAL ABILITY FORMULAS
+- Speed = Distance / Time
+- Percentage = (Part / Whole) x 100
+- Work Problem: 1/A + 1/B = 1/Total Time
+
+4. ABSTRACT & LOGIC TIPS
+- Check pattern changes in: (1) Rotation (clockwise/counter-clockwise), (2) Number of sides/lines, (3) Shading alternation.
+=========================================================`;
+            const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "Uniformed_Services_PH_Reviewer.txt";
+            link.click();
+        }
+
+        const questions = [
+            { q: "1. [General Info] Anong batas ang nagpababa ng minimum height requirement sa PNP, BFP, BJMP, at BuCor?", options: ["RA 6975", "RA 11549", "RA 8551", "RA 6713"], ans: 1, exp: "Ang RA 11549 (Height Equality Act) ay nagtakda ng 1.57m sa lalaki at 1.52m sa babae." },
+            { q: "2. [Numerical] Kung ang isang aplikante ay tumakbo ng 3 kilometro sa loob ng 15 minuto, ano ang kanyang average speed sa km/hour?", options: ["10 km/h", "12 km/h", "15 km/h", "18 km/h"], ans: 1, exp: "Ang 15 minuto ay 0.25 oras (1/4 hour). Speed = 3 km / 0.25 hr = 12 km/h." },
+            { q: "3. [Verbal] Piliin ang tamang salita: Ang mga alagad ng batas ay dapat maging _____ sa pagpapatupad ng hustisya.", options: ["walang kinikilingan", "walang pakialam", "mapagmataas", "pabaya"], ans: 0, exp: "Ang 'walang kinikilingan' (impartial/fair) ang tamang katangian ng isang lingkod-bayan." },
+            { q: "4. [General Info] Sino ang Commander-in-Chief ng Armed Forces of the Philippines ayon sa 1987 Constitution?", options: ["Chief of Staff ng AFP", "Secretary of National Defense", "Pangulo ng Pilipinas", "Senate President"], ans: 2, exp: "Ayon sa Article VII, Section 18 ng 1987 Constitution, ang Pangulo ang Commander-in-Chief ng lahat ng sandatahang lakas." },
+            { q: "5. [Abstract/Logic] Kumpletuhin ang sequence: 2, 6, 12, 20, 30, ___?", options: ["36", "40", "42", "44"], ans: 2, exp: "Ang pagitan (difference) ay nadadagdagan ng 2 bawat hakbang: +4, +6, +8, +10, kaya +12 ang susunod (30 + 12 = 42)." },
+            { q: "6. [General Info] Anong ahensya ng gobyerno ang nangangasiwa sa administrasyon at kontrol ng PNP?", options: ["DND", "NAPOLCOM", "DOJ", "CSC"], ans: 1, exp: "Ang National Police Commission (NAPOLCOM) ang may administrative control at operational supervision sa PNP." },
+            { q: "7. [Numerical] Ang isang platoon ay may 40 sundalo. Kung 15% sa kanila ang na-assign sa medical duty, ilan ang natira sa field?", options: ["6", "30", "34", "35"], ans: 2, exp: "15% ng 40 = 6 na sundalo. 40 - 6 = 34 ang natira sa field." },
+            { q: "8. [Verbal] Choose the correct verb: Neither the platoon leader nor the cadets _____ late for the morning formation.", options: ["was", "were", "is", "has been"], ans: 1, exp: "Sa 'Neither/Nor', ang verb ay sumusunod sa mas malapit na subject ('cadets' na plural), kaya 'were' ang tama." },
+            { q: "9. [General Info] Aling Artikulo sa 1987 Constitution matatagpuan ang Bill of Rights?", options: ["Article II", "Article III", "Article IV", "Article VI"], ans: 1, exp: "Ang Article III ng 1987 Constitution ay ang Katipunan ng mga Karapatan (Bill of Rights)." },
+            { q: "10. [Logic] Lahat ng bumbero ay matatapang. Si Pedro ay isang bumbero. Ano ang tamang konklusyon?", options: ["Si Pedro ay pulis", "Si Pedro ay matapang", "Lahat ng matapang ay bumbero", "Walang tamang sagot"], ans: 1, exp: "Syllogism: Dahil kabilang si Pedro sa grupo ng mga bumbero, taglay niya ang katangiang matapang." },
+            { q: "11. [Numerical] Kung kaya tapusin ni Juan ang paglilinis ng barracks sa 4 na oras at ni Maria sa 6 na oras, gaano katagal kung magtutulungan sila?", options: ["2.4 hours", "2.5 hours", "3 hours", "5 hours"], ans: 0, exp: "1/4 + 1/6 = 5/12. Baliktarin: 12 / 5 = 2.4 hours." },
+            { q: "12. [Verbal] What is the synonym of the word 'CANDID'?", options: ["Secretive", "Frank / Honest", "Deceptive", "Hesitant"], ans: 1, exp: "Ang ibig sabihin ng 'candid' ay tapat, prangka, o walang itinatago (frank/honest)." },
+            { q: "13. [General Info] Ano ang entry-level rank sa Bureau of Jail Management and Penology (BJMP)?", options: ["Patrolman", "Fire Officer 1", "Jail Officer 1", "Corrections Officer 1"], ans: 2, exp: "Jail Officer 1 (JO1) ang pinakaunang ranggo sa BJMP." },
+            { q: "14. [Numerical] Ano ang 3/4 ng 120?", options: ["80", "85", "90", "95"], ans: 2, exp: "120 ÷ 4 = 30; 30 × 3 = 90." },
+            { q: "15. [Abstract/Logic] Kung ang 'POLICE' ay isusulat bilang 'QPMJDF', paano isusulat ang 'ARMY'?", options: ["BSNZ", "BSMZ", "CSNZ", "ARNZ"], ans: 0, exp: "Bawat letra ay inuusog ng +1 sa alpabeto (A->B, R->S, M->N, Y->Z = BSNZ)." }
+        ];
+
+        let timerInterval;
+        function startExam() {
+            document.getElementById('exam-intro').classList.add('hidden');
+            document.getElementById('exam-result').classList.add('hidden');
+            document.getElementById('exam-container').classList.remove('hidden');
+
+            const qDiv = document.getElementById('quiz-questions');
+            qDiv.innerHTML = questions.map((item, i) => `
+                <div class="p-3 bg-slate-50 rounded border" id="q-box-${i}">
+                    <p class="font-bold mb-2">${item.q}</p>
+                    ${item.options.map((opt, oIdx) => `
+                        <label class="block space-x-2 cursor-pointer py-1">
+                            <input type="radio" name="q${i}" value="${oIdx}">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('')}
+                    <div id="exp-${i}" class="hidden mt-2 p-2 text-xs rounded bg-yellow-50 border border-yellow-200 text-slate-700"></div>
+                </div>
+            `).join('');
+
+            let timeLeft = 900;
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+                const s = String(timeLeft % 60).padStart(2, '0');
+                document.getElementById('exam-timer').innerText = `${m}:${s}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            let score = 0;
+            questions.forEach((item, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const expDiv = document.getElementById(`exp-${i}`);
+                const boxDiv = document.getElementById(`q-box-${i}`);
+                const isCorrect = selected && parseInt(selected.value) === item.ans;
+
+                if (isCorrect) {
+                    score++;
+                    boxDiv.classList.add('border-green-500', 'bg-green-50');
+                    expDiv.innerHTML = `✅ <strong>Tama!</strong> ${item.exp}`;
+                } else {
+                    boxDiv.classList.add('border-red-400', 'bg-red-50');
+                    expDiv.innerHTML = `❌ <strong>Tamang Sagot: ${item.options[item.ans]}</strong> — ${item.exp}`;
+                }
+                expDiv.classList.remove('hidden');
+            });
+
+            const pct = Math.round((score / questions.length) * 100);
+            const resDiv = document.getElementById('exam-result');
+            resDiv.innerHTML = `
+                <h3 class="font-bold text-lg text-blue-950">Resulta ng Mock Exam: ${score} / ${questions.length} (${pct}%)</h3>
+                <p class="text-sm mt-1">${pct >= 80 ? '🎉 Pasado! Handa ka na sa aktwal na pagsusulit (80% passing standard sa NAPOLCOM/CSC).' : '📚 Mag-review pa nang kaunti. Basahin ang paliwanag sa bawat tanong sa itaas.'}</p>
+                <button onclick="startExam()" class="mt-3 bg-blue-900 text-white px-4 py-1.5 rounded text-xs font-bold">Ulitin ang Exam</button>
+            `;
+            resDiv.classList.remove('hidden');
+        }
+
+        function calculatePFT() {
+            const w = parseFloat(document.getElementById('pft-weight').value);
+            const h = parseFloat(document.getElementById('pft-height').value) / 100;
+            const age = parseInt(document.getElementById('pft-age').value);
+            const sex = document.getElementById('pft-sex').value;
+
+            if (!w || !h || !age) {
+                alert("Pakilagay ang timbang, tangkad, at edad.");
+                return;
+            }
+
+            const bmi = (w / (h * h)).toFixed(1);
+            let bmiStatus = "Normal (Pasado sa Screening)";
+            if (bmi < 18.5) bmiStatus = "Underweight (Magdagdag ng timbang)";
+            else if (bmi >= 25) bmiStatus = "Overweight (Kailangan magbawas ng timbang bago mag-PFT)";
+
+            const pushups = sex === 'male' ? (age <= 26 ? "35+ reps (2 mins)" : "30+ reps (2 mins)") : (age <= 26 ? "20+ reps (2 mins)" : "15+ reps (2 mins)");
+            const situps = sex === 'male' ? "40+ reps (2 mins)" : "35+ reps (2 mins)";
+            const run = sex === 'male' ? "15:00 mins or faster (3km)" : "17:30 mins or faster (3km)";
+
+            const out = document.getElementById('pft-output');
+            out.innerHTML = `
+                <p><strong>Iyong BMI:</strong> ${bmi} — <span class="font-bold text-blue-900">${bmiStatus}</span></p>
+                <p class="font-bold text-blue-950">Target PFT Passing Standards:</p>
+                <ul class="list-disc pl-5">
+                    <li><strong>Push-ups:</strong> ${pushups}</li>
+                    <li><strong>Sit-ups:</strong> ${situps}</li>
+                    <li><strong>3km Run:</strong> ${run}</li>
+                </ul>
+            `;
+            out.classList.remove('hidden');
+        }
+
+        loadChecklist();
+    </script>
+</body>
+</html>

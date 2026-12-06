@@ -298,65 +298,131 @@
             </div>
         </section>
 
-        <!-- TAB 4: REAL-TIME FIREBASE COMMUNITY FORUM -->
+        <!-- TAB 4: NATIONWIDE AGENCY COMMUNITY FORUM -->
         <section id="tab-forum" class="tab-content space-y-6">
             <div class="bg-white p-6 rounded-xl shadow-md">
-                <div class="flex flex-col md:flex-row justify-between md:items-center mb-4 gap-3">
+                <div class="flex flex-col lg:flex-row justify-between lg:items-start gap-4 mb-5">
                     <div>
-                        <h2 class="text-xl font-bold text-blue-950"><i class="fa-solid fa-comments text-blue-700 mr-2"></i>Live Applicant Community Forum</h2>
-                        <div class="flex items-center space-x-2 mt-1">
+                        <h2 class="text-2xl font-bold text-blue-950"><i class="fa-solid fa-people-group text-blue-700 mr-2"></i>Nationwide Applicant Community</h2>
+                        <p class="text-sm text-slate-600 mt-1">Makipag-usap sa kapwa applicants mula Luzon, Visayas, at Mindanao. Piliin muna ang tamang agency channel.</p>
+                        <div class="flex items-center gap-2 mt-3">
                             <span id="firebase-status-dot" class="w-2.5 h-2.5 rounded-full bg-yellow-500 inline-block"></span>
-                            <span id="firebase-status-text" class="text-xs text-slate-500">Connecting to database...</span>
+                            <span id="firebase-status-text" class="text-xs text-slate-500">Checking community connection...</span>
                         </div>
                     </div>
-                    <div class="flex items-center space-x-2 text-sm">
-                        <label class="font-semibold">Filter by Region:</label>
-                        <select id="forum-filter" onchange="renderForumPosts()" class="border p-1.5 rounded bg-slate-50">
-                            <option value="ALL">Lahat ng Rehiyon</option>
-                            <option value="Region XI (Davao Region)">Region XI (Davao Region)</option>
-                            <option value="NCR (Metro Manila)">NCR (Metro Manila)</option>
-                            <option value="Region III (Central Luzon)">Region III (Central Luzon)</option>
-                            <option value="Region IV-A (CALABARZON)">Region IV-A (CALABARZON)</option>
-                            <option value="Region VII (Central Visayas)">Region VII (Central Visayas)</option>
-                            <option value="Region X (Northern Mindanao)">Region X (Northern Mindanao)</option>
+                    <div class="rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-blue-950 max-w-md">
+                        <strong><i class="fa-solid fa-earth-asia mr-1"></i> Para sa buong Pilipinas</strong>
+                        <p class="mt-1">Kapag naka-configure at naka-host online ang Firebase version, iisang community database ang ginagamit ng lahat ng visitors saan mang rehiyon.</p>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <h3 class="font-bold text-slate-800 mb-3">Pumili ng Agency Community</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                        <button type="button" onclick="selectForumAgency('PNP')" class="agency-channel border-2 border-blue-800 bg-blue-50 rounded-xl p-3 text-left hover:bg-blue-100 transition" data-agency="PNP">
+                            <span class="text-2xl">👮</span><span class="block font-bold text-blue-950 mt-1">PNP</span><span class="text-xs text-slate-600">Philippine National Police</span>
+                        </button>
+                        <button type="button" onclick="selectForumAgency('AFP')" class="agency-channel border-2 border-slate-200 rounded-xl p-3 text-left hover:bg-slate-50 transition" data-agency="AFP">
+                            <span class="text-2xl">🎖️</span><span class="block font-bold text-blue-950 mt-1">AFP</span><span class="text-xs text-slate-600">Armed Forces of the Philippines</span>
+                        </button>
+                        <button type="button" onclick="selectForumAgency('BFP')" class="agency-channel border-2 border-slate-200 rounded-xl p-3 text-left hover:bg-slate-50 transition" data-agency="BFP">
+                            <span class="text-2xl">🚒</span><span class="block font-bold text-blue-950 mt-1">BFP</span><span class="text-xs text-slate-600">Bureau of Fire Protection</span>
+                        </button>
+                        <button type="button" onclick="selectForumAgency('BJMP')" class="agency-channel border-2 border-slate-200 rounded-xl p-3 text-left hover:bg-slate-50 transition" data-agency="BJMP">
+                            <span class="text-2xl">🛡️</span><span class="block font-bold text-blue-950 mt-1">BJMP</span><span class="text-xs text-slate-600">Jail Management and Penology</span>
+                        </button>
+                        <button type="button" onclick="selectForumAgency('PCG')" class="agency-channel border-2 border-slate-200 rounded-xl p-3 text-left hover:bg-slate-50 transition" data-agency="PCG">
+                            <span class="text-2xl">⚓</span><span class="block font-bold text-blue-950 mt-1">PCG</span><span class="text-xs text-slate-600">Philippine Coast Guard</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 mb-5">
+                    <div class="flex-1">
+                        <label for="forum-filter-agency" class="block text-xs font-bold text-slate-600 mb-1">Agency channel</label>
+                        <select id="forum-filter-agency" onchange="renderForumPosts()" class="w-full border p-2.5 rounded-lg bg-slate-50 text-sm">
+                            <option value="ALL">Lahat ng agencies</option>
+                            <option value="PNP">PNP Community</option>
+                            <option value="AFP">AFP Community</option>
+                            <option value="BFP">BFP Community</option>
+                            <option value="BJMP">BJMP Community</option>
+                            <option value="PCG">PCG Community</option>
+                        </select>
+                    </div>
+                    <div class="flex-1">
+                        <label for="forum-filter-region" class="block text-xs font-bold text-slate-600 mb-1">Region</label>
+                        <select id="forum-filter-region" onchange="renderForumPosts()" class="w-full border p-2.5 rounded-lg bg-slate-50 text-sm">
+                            <option value="ALL">Lahat ng rehiyon</option>
+                            <option value="NCR">NCR</option>
+                            <option value="CAR">CAR</option>
+                            <option value="Region I">Region I - Ilocos</option>
+                            <option value="Region II">Region II - Cagayan Valley</option>
+                            <option value="Region III">Region III - Central Luzon</option>
+                            <option value="Region IV-A">Region IV-A - CALABARZON</option>
+                            <option value="MIMAROPA">MIMAROPA</option>
+                            <option value="Region V">Region V - Bicol</option>
+                            <option value="Region VI">Region VI - Western Visayas</option>
+                            <option value="Region VII">Region VII - Central Visayas</option>
+                            <option value="Region VIII">Region VIII - Eastern Visayas</option>
+                            <option value="Region IX">Region IX - Zamboanga Peninsula</option>
+                            <option value="Region X">Region X - Northern Mindanao</option>
+                            <option value="Region XI">Region XI - Davao Region</option>
+                            <option value="Region XII">Region XII - SOCCSKSARGEN</option>
+                            <option value="Region XIII">Region XIII - Caraga</option>
+                            <option value="BARMM">BARMM</option>
                             <option value="Iba pang Rehiyon">Iba pang Rehiyon</option>
                         </select>
                     </div>
                 </div>
 
-                <!-- Firebase Setup Notice (Hidden automatically once configured) -->
-                <div id="firebase-setup-banner" class="bg-amber-50 border border-amber-300 text-amber-900 p-4 rounded-lg mb-5 text-xs space-y-1">
-                    <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Firebase Config Needed for Multi-User Sync:</p>
-                    <p>Naka-fallback muna sa local mode ang forum. Para makita ng lahat ng users sa buong Pilipinas ang mga post sa totoong oras, i-paste ang iyong <strong>firebaseConfig</strong> sa bandang ibaba ng <code>index.html</code>.</p>
+                <div id="firebase-setup-banner" class="bg-amber-50 border border-amber-300 text-amber-950 p-4 rounded-lg mb-5 text-sm space-y-2">
+                    <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Kailangan pang ikonekta ang Firebase para maging tunay na live.</p>
+                    <p>Ang forum code ay naka-ready para sa real-time cloud sync, pero kailangan mong ilagay ang sariling Firebase project configuration at i-enable ang Firestore Database. Kapag hindi pa ito naka-set up, local preview lang ang gagana at hindi makikita ng ibang applicants ang posts mo.</p>
                 </div>
-                
-                <!-- New Post Form -->
-                <div class="bg-slate-50 p-4 rounded-lg border mb-6 space-y-3 text-sm">
+
+                <div class="bg-slate-50 p-4 rounded-xl border mb-6 space-y-3">
+                    <h3 class="font-bold text-blue-950"><i class="fa-solid fa-pen-to-square mr-1"></i> Gumawa ng post</h3>
                     <div class="grid md:grid-cols-3 gap-3">
-                        <input type="text" id="forum-name" placeholder="Pangalan / Codename" class="border p-2 rounded">
-                        <select id="forum-region" class="border p-2 rounded">
-                            <option value="Region XI (Davao Region)">Region XI (Davao Region)</option>
-                            <option value="NCR (Metro Manila)">NCR (Metro Manila)</option>
-                            <option value="Region III (Central Luzon)">Region III (Central Luzon)</option>
-                            <option value="Region IV-A (CALABARZON)">Region IV-A (CALABARZON)</option>
-                            <option value="Region VII (Central Visayas)">Region VII (Central Visayas)</option>
-                            <option value="Region X (Northern Mindanao)">Region X (Northern Mindanao)</option>
-                            <option value="Iba pang Rehiyon">Iba pang Rehiyon</option>
-                        </select>
-                        <select id="forum-agency" class="border p-2 rounded">
-                            <option value="PNP">PNP</option>
-                            <option value="AFP">AFP</option>
-                            <option value="BFP">BFP</option>
-                            <option value="BJMP">BJMP</option>
-                            <option value="PCG">PCG</option>
-                        </select>
+                        <div>
+                            <label for="forum-name" class="block text-xs font-semibold mb-1">Display name / codename</label>
+                            <input type="text" id="forum-name" maxlength="35" placeholder="Hal. FutureApplicant27" class="w-full border p-2.5 rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label for="forum-region" class="block text-xs font-semibold mb-1">Iyong rehiyon</label>
+                            <select id="forum-region" class="w-full border p-2.5 rounded-lg text-sm">
+                                <option value="NCR">NCR</option><option value="CAR">CAR</option>
+                                <option value="Region I">Region I - Ilocos</option><option value="Region II">Region II - Cagayan Valley</option>
+                                <option value="Region III">Region III - Central Luzon</option><option value="Region IV-A">Region IV-A - CALABARZON</option>
+                                <option value="MIMAROPA">MIMAROPA</option><option value="Region V">Region V - Bicol</option>
+                                <option value="Region VI">Region VI - Western Visayas</option><option value="Region VII">Region VII - Central Visayas</option>
+                                <option value="Region VIII">Region VIII - Eastern Visayas</option><option value="Region IX">Region IX - Zamboanga Peninsula</option>
+                                <option value="Region X">Region X - Northern Mindanao</option><option value="Region XI">Region XI - Davao Region</option>
+                                <option value="Region XII">Region XII - SOCCSKSARGEN</option><option value="Region XIII">Region XIII - Caraga</option>
+                                <option value="BARMM">BARMM</option><option value="Iba pang Rehiyon">Iba pang Rehiyon</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="forum-agency" class="block text-xs font-semibold mb-1">Agency na pagpo-post-an</label>
+                            <select id="forum-agency" class="w-full border p-2.5 rounded-lg text-sm">
+                                <option value="PNP">PNP Community</option><option value="AFP">AFP Community</option>
+                                <option value="BFP">BFP Community</option><option value="BJMP">BJMP Community</option>
+                                <option value="PCG">PCG Community</option>
+                            </select>
+                        </div>
                     </div>
-                    <textarea id="forum-msg" rows="2" placeholder="Magtanong o maghanap ng kasabay mag-process ng papeles sa iyong rehiyon..." class="w-full border p-2 rounded"></textarea>
-                    <button onclick="addForumPost()" id="forum-submit-btn" class="bg-blue-900 text-white px-4 py-2 rounded font-bold hover:bg-blue-800 transition">I-post sa Live Forum</button>
+                    <textarea id="forum-msg" rows="3" maxlength="1000" placeholder="Magtanong tungkol sa requirements, exam, physical fitness test, application process, o magbahagi ng study tips. Huwag mag-post ng personal documents o sensitibong impormasyon." class="w-full border p-3 rounded-lg text-sm"></textarea>
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+                        <span class="text-xs text-slate-500">Hanggang 1,000 characters. Maging magalang at iwasan ang spam.</span>
+                        <button onclick="addForumPost()" id="forum-submit-btn" class="bg-blue-900 text-white px-5 py-2.5 rounded-lg font-bold hover:bg-blue-800 transition"><i class="fa-solid fa-paper-plane mr-1"></i> I-post sa Community</button>
+                    </div>
                 </div>
 
-                <!-- Posts List -->
+                <div class="flex justify-between items-center gap-2 mb-3">
+                    <h3 class="font-bold text-blue-950">Community discussions</h3>
+                    <span class="text-xs text-slate-500">Pinakabago muna</span>
+                </div>
                 <div id="forum-posts" class="space-y-3"></div>
+                <p class="mt-5 text-xs text-slate-500 border-t pt-4"><strong>Community reminder:</strong> Independent applicant discussion space ito, hindi official help desk ng mga ahensya. Huwag magbahagi ng password, government ID number, address, medical records, o application documents. I-verify ang official announcements sa mismong agency.</p>
             </div>
         </section>
 
@@ -514,11 +580,9 @@
     <!-- FIREBASE SDK & APPLICATION LOGIC -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // =========================================================================
-        // PALITAN ITO NG IYONG SARILING FIREBASE CONFIG MULA SA FIREBASE CONSOLE:
-        // =========================================================================
+        // I-paste rito ang configuration mula sa Firebase Console ng sarili mong project.
         const firebaseConfig = {
             apiKey: "YOUR_API_KEY",
             authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
@@ -527,16 +591,16 @@
             messagingSenderId: "YOUR_SENDER_ID",
             appId: "YOUR_APP_ID"
         };
-        // =========================================================================
 
         const isFirebaseConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY" && firebaseConfig.projectId !== "YOUR_PROJECT_ID";
         let db = null;
         let allForumPosts = [];
+        let forumUnsubscribe = null;
 
         const defaultPosts = [
-            { id: "1", name: "FuturePatrol_DVO", region: "Region XI (Davao Region)", agency: "PNP", msg: "Mga taga-Davao Oriental at Davao City, sabay-sabay tayo kumuha ng NBI at Police Clearance sa PRO 11 next week!", timeText: "Sample Post" },
-            { id: "2", name: "CadetJuan", region: "NCR (Metro Manila)", agency: "AFP", msg: "Tip sa AFPSAT: I-practice ang Abstract Reasoning at mabilisang pagbabasa dahil mahigpit sa oras.", timeText: "Sample Post" },
-            { id: "3", name: "FireApplicant_Cebu", region: "Region VII (Central Visayas)", agency: "BFP", msg: "Tapos na ba ang agility test ng Region 7 FO1 applicants? Kumusta ang 3km run route?", timeText: "Sample Post" }
+            { id: "sample-1", name: "Sample Applicant", region: "Region XI", agency: "PNP", msg: "Welcome sa PNP Community! Dito puwedeng magtanong at magbahagi ng study tips. Sample post lamang ito.", timeText: "Sample post" },
+            { id: "sample-2", name: "Sample Applicant", region: "NCR", agency: "AFP", msg: "Welcome sa AFP Community! Piliin ang tamang agency channel bago mag-post. Sample post lamang ito.", timeText: "Sample post" },
+            { id: "sample-3", name: "Sample Applicant", region: "Region VII", agency: "BFP", msg: "Welcome sa BFP Community! Maging magalang at i-verify ang recruitment announcements. Sample post lamang ito.", timeText: "Sample post" }
         ];
 
         function escapeHTML(str) {
@@ -544,37 +608,50 @@
         }
 
         function formatTimestamp(ts) {
-            if (!ts) return "Ngayon lang";
+            if (!ts) return "Kakapost lang";
             if (typeof ts === "string") return ts;
-            if (ts.toDate) {
-                const date = ts.toDate();
-                return date.toLocaleString('en-PH', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-            }
-            return "Ngayon lang";
+            if (ts.toDate) return ts.toDate().toLocaleString('en-PH', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            return "Kakapost lang";
         }
 
+        window.selectForumAgency = function(agency) {
+            document.getElementById('forum-filter-agency').value = agency;
+            document.getElementById('forum-agency').value = agency;
+            document.querySelectorAll('.agency-channel').forEach(card => {
+                const selected = card.dataset.agency === agency;
+                card.classList.toggle('border-blue-800', selected);
+                card.classList.toggle('bg-blue-50', selected);
+                card.classList.toggle('border-slate-200', !selected);
+            });
+            window.renderForumPosts();
+        };
+
         window.renderForumPosts = function() {
-            const filter = document.getElementById('forum-filter').value;
-            const filteredPosts = filter === 'ALL' ? allForumPosts : allForumPosts.filter(p => p.region === filter);
+            const agencyFilter = document.getElementById('forum-filter-agency').value;
+            const regionFilter = document.getElementById('forum-filter-region').value;
+            const filteredPosts = allForumPosts.filter(p =>
+                (agencyFilter === 'ALL' || p.agency === agencyFilter) &&
+                (regionFilter === 'ALL' || p.region === regionFilter)
+            );
             const container = document.getElementById('forum-posts');
 
             if (filteredPosts.length === 0) {
-                container.innerHTML = `<p class="text-sm text-slate-500 text-center py-4">Wala pang post sa rehiyong ito. Ikaw ang unang mag-post!</p>`;
+                container.innerHTML = '<div class="text-sm text-slate-500 text-center py-8 border border-dashed rounded-xl">Wala pang discussion sa channel/filter na ito. Ikaw ang maaring unang magtanong!</div>';
                 return;
             }
 
             container.innerHTML = filteredPosts.map(p => `
-                <div class="p-4 bg-slate-50 rounded-lg border">
-                    <div class="flex flex-wrap justify-between items-center mb-1 gap-1">
-                        <div>
-                            <span class="font-bold text-blue-950 text-sm">${escapeHTML(p.name)}</span>
-                            <span class="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">${escapeHTML(p.region)}</span>
-                            <span class="ml-1 text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded font-semibold">${escapeHTML(p.agency)}</span>
+                <article class="p-4 bg-white rounded-xl border shadow-sm">
+                    <div class="flex flex-wrap justify-between items-start mb-2 gap-2">
+                        <div class="min-w-0">
+                            <span class="font-bold text-blue-950 text-sm">${escapeHTML(p.name || 'Applicant')}</span>
+                            <span class="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">${escapeHTML(p.region || 'Iba pang Rehiyon')}</span>
+                            <span class="ml-1 text-xs bg-amber-100 text-amber-900 px-2 py-1 rounded-full font-bold">${escapeHTML(p.agency || 'General')}</span>
                         </div>
-                        <span class="text-xs text-slate-400">${escapeHTML(p.timeText || formatTimestamp(p.createdAt))}</span>
+                        <time class="text-xs text-slate-400">${escapeHTML(p.timeText || formatTimestamp(p.createdAt))}</time>
                     </div>
-                    <p class="text-sm text-slate-700 whitespace-pre-line">${escapeHTML(p.msg)}</p>
-                </div>
+                    <p class="text-sm text-slate-700 whitespace-pre-line break-words">${escapeHTML(p.msg || '')}</p>
+                </article>
             `).join('');
         };
 
@@ -585,8 +662,8 @@
 
             if (!isFirebaseConfigured) {
                 statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-500 inline-block";
-                statusText.innerText = "Local Preview Mode (Wala pang Firebase Config)";
-                allForumPosts = JSON.parse(localStorage.getItem('ph_uniform_forum') || JSON.stringify(defaultPosts));
+                statusText.textContent = "Preview mode — hindi pa naka-connect sa nationwide database";
+                allForumPosts = JSON.parse(localStorage.getItem('ph_uniform_forum') || 'null') || defaultPosts;
                 window.renderForumPosts();
                 return;
             }
@@ -596,15 +673,15 @@
                 db = getFirestore(app);
                 setupBanner.classList.add('hidden');
                 statusDot.className = "w-2.5 h-2.5 rounded-full bg-green-500 inline-block animate-pulse";
-                statusText.innerText = "Connected to Firebase Cloud (Real-Time Multi-User)";
+                statusText.textContent = "Connected — real-time community feed";
 
-                const q = query(collection(db, "forum_posts"), orderBy("createdAt", "desc"));
-                onSnapshot(q, (snapshot) => {
+                const postsQuery = query(collection(db, "forum_posts"), orderBy("createdAt", "desc"), limit(150));
+                forumUnsubscribe = onSnapshot(postsQuery, (snapshot) => {
                     allForumPosts = [];
-                    snapshot.forEach((doc) => {
-                        const data = doc.data();
+                    snapshot.forEach(docSnap => {
+                        const data = docSnap.data();
                         allForumPosts.push({
-                            id: doc.id,
+                            id: docSnap.id,
                             name: data.name || "Applicant",
                             region: data.region || "Iba pang Rehiyon",
                             agency: data.agency || "PNP",
@@ -612,60 +689,59 @@
                             createdAt: data.createdAt
                         });
                     });
-                    if (allForumPosts.length === 0) {
-                        allForumPosts = defaultPosts;
-                    }
                     window.renderForumPosts();
                 }, (error) => {
-                    console.error("Firestore error:", error);
+                    console.error("Firestore listener error:", error);
                     statusDot.className = "w-2.5 h-2.5 rounded-full bg-red-500 inline-block";
-                    statusText.innerText = "Firebase Error: I-check ang Firestore Rules sa console.";
+                    statusText.textContent = "Database connection error — check Firestore Rules";
                 });
             } catch (err) {
-                console.error("Firebase init failed:", err);
+                console.error("Firebase initialization failed:", err);
                 statusDot.className = "w-2.5 h-2.5 rounded-full bg-red-500 inline-block";
-                statusText.innerText = "Connection Failed — Fallback to Local Mode";
-                allForumPosts = JSON.parse(localStorage.getItem('ph_uniform_forum') || JSON.stringify(defaultPosts));
+                statusText.textContent = "Connection failed — check Firebase configuration";
+                allForumPosts = defaultPosts;
                 window.renderForumPosts();
             }
         }
 
         window.addForumPost = async function() {
-            const name = document.getElementById('forum-name').value.trim() || "Anonymous Applicant";
+            const name = document.getElementById('forum-name').value.trim().slice(0, 35) || "Anonymous Applicant";
             const region = document.getElementById('forum-region').value;
             const agency = document.getElementById('forum-agency').value;
             const msg = document.getElementById('forum-msg').value.trim();
             const btn = document.getElementById('forum-submit-btn');
 
             if (!msg) return alert("Isulat muna ang iyong mensahe.");
+            if (msg.length > 1000) return alert("Hanggang 1,000 characters lamang ang mensahe.");
+            if (!['PNP', 'AFP', 'BFP', 'BJMP', 'PCG'].includes(agency)) return alert("Pumili ng valid na agency channel.");
 
             if (isFirebaseConfigured && db) {
                 try {
                     btn.disabled = true;
-                    btn.innerText = "Nagpo-post...";
+                    btn.textContent = "Ipinapadala...";
                     await addDoc(collection(db, "forum_posts"), {
-                        name,
-                        region,
-                        agency,
-                        msg,
+                        name, region, agency, msg,
                         createdAt: serverTimestamp()
                     });
                     document.getElementById('forum-msg').value = '';
                 } catch (e) {
-                    alert("Hindi na-save sa Firebase. Siguraduhing naka-enable ang Firestore Database at Rules.");
+                    alert("Hindi naipadala ang post. I-check ang internet connection at Firestore security rules.");
                     console.error(e);
                 } finally {
                     btn.disabled = false;
-                    btn.innerText = "I-post sa Live Forum";
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> I-post sa Community';
                 }
             } else {
-                allForumPosts.unshift({ name, region, agency, msg, timeText: "Ngayon lang (Local)" });
+                allForumPosts.unshift({ id: 'local-' + Date.now(), name, region, agency, msg, timeText: "Local preview" });
                 localStorage.setItem('ph_uniform_forum', JSON.stringify(allForumPosts));
                 document.getElementById('forum-msg').value = '';
                 window.renderForumPosts();
+                alert("Na-save lamang sa browser na ito. Para makita ng applicants sa buong bansa, i-configure muna ang Firebase.");
             }
         };
 
+        // Initial selected channel
+        window.selectForumAgency('PNP');
         initForum();
     </script>
 
